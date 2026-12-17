@@ -13,8 +13,8 @@ class XYZAlert: NSObject {
 
 }
 
-public var XYZAlertX = AlertPresentObject()
-public class AlertPresentObject: NSObject {
+@MainActor public var XYZAlertX = AlertPresentObject()
+@MainActor public class AlertPresentObject: NSObject {
     
     public static var current = AlertPresentObject()
     public var alert = UIAlertController()
@@ -35,7 +35,7 @@ public class AlertPresentObject: NSObject {
     }
 }
 
-public func SoHowAlertSingleAction(title:String,message:String,actiontitle:String) -> UIAlertController {
+@MainActor public func SoHowAlertSingleAction(title:String,message:String,actiontitle:String) -> UIAlertController {
     let alert = UIAlertController(title: title,message: message, preferredStyle: .alert)
     let action = UIAlertAction(title: actiontitle, style: .default,handler: nil)
     alert.addAction(action)
@@ -107,7 +107,7 @@ public func 添加过渡动画(持续时间:Double = 0.5) -> CATransition {
 
 import UIKit
 
-public func userInputAlert(VC:UIViewController,title: String, isSecure: Bool = false, text: String? = nil, callback: @escaping (String) -> Void) {
+@MainActor public func userInputAlert(VC:UIViewController,title: String, isSecure: Bool = false, text: String? = nil, callback: @escaping (String) -> Void) {
     let alert = UIAlertController(title: title, message: nil, preferredStyle: .alert)
     alert.addTextField(configurationHandler: { field in
         field.isSecureTextEntry = isSecure

@@ -8,7 +8,7 @@
 
 import UIKit
 
-public class XYZJump: NSObject {
+@MainActor public class XYZJump: NSObject {
     public static var To = XYZJump()
     
     //MARK: -跳转到系统相册 - Jump to System Album

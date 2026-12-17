@@ -27,9 +27,9 @@ public extension UIImage {
     /**
      A singleton shared NSURL cache used for images from URL
      */
-    static var shared: NSCache<AnyObject, AnyObject>! {
+    @MainActor static var shared: NSCache<AnyObject, AnyObject>! {
         struct StaticSharedCache {
-            static var shared: NSCache<AnyObject, AnyObject>? = NSCache()
+            @MainActor static var shared: NSCache<AnyObject, AnyObject>? = NSCache()
         }
         
         return StaticSharedCache.shared!
@@ -710,7 +710,7 @@ public extension UIImage {
      
      - Returns A new image
      */
-    class func image(fromURL url: String, placeholder: UIImage, shouldCacheImage: Bool = true, closure: @escaping (_ image: UIImage?) -> ()) -> UIImage? {
+    @MainActor class func image(fromURL url: String, placeholder: UIImage, shouldCacheImage: Bool = true, closure: @escaping @MainActor (_ image: UIImage?) -> ()) -> UIImage? {
         // From Cache
         if shouldCacheImage {
             if let image = UIImage.shared.object(forKey: url as AnyObject) as? UIImage {
@@ -728,10 +728,10 @@ public extension UIImage {
                     }
                 }
                 if let data = data, let image = UIImage(data: data) {
-                    if shouldCacheImage {
-                        UIImage.shared.setObject(image, forKey: url as AnyObject)
-                    }
                     DispatchQueue.main.async {
+                        if shouldCacheImage {
+                            UIImage.shared.setObject(image, forKey: url as AnyObject)
+                        }
                         closure(image)
                     }
                 }

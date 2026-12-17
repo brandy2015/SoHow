@@ -11,7 +11,7 @@ import UIKit
 class XYZExample: NSObject {
 
 }
-public class Example {
+@MainActor public class Example {
     public static var beforeEach: (()->Void)? = nil
     
     public static func of(_ description: String, action: ()->Void) {

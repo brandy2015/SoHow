@@ -6,17 +6,17 @@
 import UIKit
 import Foundation
 
-private var UIButton_badgeKey : Void?
-private var UIButton_badgeBGColorKey : Void?
-private var UIButton_badgeTextColorKey : Void?
-private var UIButton_badgeFontKey : Void?
-private var UIButton_badgePaddingKey : Void?
-private var UIButton_badgeMinSizeKey : Void?
-private var UIButton_badgeOriginXKey : Void?
-private var UIButton_badgeOriginYKey : Void?
-private var UIButton_shouldHideBadgeAtZeroKey : Void?
-private var UIButton_shouldAnimateBadgeKey : Void?
-private var UIButton_badgeValueKey : Void?
+@MainActor private var UIButton_badgeKey : Void?
+@MainActor private var UIButton_badgeBGColorKey : Void?
+@MainActor private var UIButton_badgeTextColorKey : Void?
+@MainActor private var UIButton_badgeFontKey : Void?
+@MainActor private var UIButton_badgePaddingKey : Void?
+@MainActor private var UIButton_badgeMinSizeKey : Void?
+@MainActor private var UIButton_badgeOriginXKey : Void?
+@MainActor private var UIButton_badgeOriginYKey : Void?
+@MainActor private var UIButton_shouldHideBadgeAtZeroKey : Void?
+@MainActor private var UIButton_shouldAnimateBadgeKey : Void?
+@MainActor private var UIButton_badgeValueKey : Void?
 
 public extension UIButton {
 
